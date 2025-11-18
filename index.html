@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This is a web portfolio showcasing my projects and skills. In here you can find my contact information and a demonstration of my abilities as a developer.">
+    <title>Web Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Skip link for keyboard users -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header>
+        <nav role="navigation" aria-label="Primary navigation">
+            <!-- Hamburger toggle for mobile -->
+            <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                </svg>
+            </button>
+            <ul id="primary-navigation" class="nav-list">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <h1 id="site-title">Welcome to My Web Portfolio</h1>
+    </header>
+
+    <main id="main" role="main" aria-labelledby="site-title">
+        <section aria-labelledby="about-heading">
+            <h2 id="about-heading">About Me</h2>
+            <p id="about">My name is Camilo. I work as a teacher whilst learning about software development. I hope to keep on improving my skills in a continuous journey.</p>
+        </section>
+
+        <section aria-labelledby="projects-heading">
+            <h2 id="projects-heading">Projects</h2>
+            <div class="project-filters" role="group" aria-label="Filter projects" style="margin-bottom:12px;">
+                <button class="btn secondary" data-filter="all" aria-pressed="true" onclick="filterProjects('all')">All</button>
+                <button class="btn secondary" data-filter="web" aria-pressed="false" onclick="filterProjects('web')">Web</button>
+                <button class="btn secondary" data-filter="console" aria-pressed="false" onclick="filterProjects('console')">Console</button>
+            </div>
+            <p id="project-filter-status" class="sr-only" aria-live="polite"></p>
+             <div class="grid" role="list" aria-label="List of projects">
+                <article class="card" role="listitem" data-category="console,backend">
+                    <h3 class="title">Console App: Library Management System</h3>
+                    <p class="desc">This was my first project in Coursera. Here I applied learnt concepts to build a library management system. Some of the application's features are adding, removing, and displaying available books.</p>
+                    <img src="Images/Library.jpg" alt="Image depcting a shelf with books on a computer screen" class="project-img" data-full="Images/Library.jpg" role="button" tabindex="0" aria-label="Open image: Library project">
+                 </article>
+ 
+                 <article class="card" role="listitem" data-category="web,frontend">
+                     <h3 class="title">Web Portfolio</h3>
+                     <p class="desc">This project corresponds to this very webpage you are seeing. The making of this project involves the use of HTML, CSS, and JavaScript.</p>
+                     <img src="Images/Web_Portfolio.png" alt="Screenshot of the portfolio homepage" class="project-img" data-full="Images/Web_Portfolio.png" role="button" tabindex="0" aria-label="Open image: Web Portfolio project">
+                 </article>
+                 
+             </div>
+         </section>
+         <!-- Lightbox modal (hidden by default) -->
+         <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image preview">
+            <div class="lightbox-inner">
+                <button class="lightbox-close" aria-label="Close image">×</button>
+                <img class="lightbox-img" src="" alt="" />
+            </div>
+        </div>
+    </main>
+
+    <section id="contact" aria-labelledby="contact-heading" role="region">
+        <h2 id="contact-heading">Contact Me</h2>
+        <form action="submit_form.php" method="post" role="form" aria-labelledby="contact-heading" aria-describedby="contact-desc" novalidate>
+            <p id="contact-desc" style="position:absolute;left:-9999px;">Use this form to send a message. All fields are required.</p>
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required aria-required="true" aria-describedby="name-error">
+            <span id="name-error" class="error-message" aria-live="polite"></span>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required aria-required="true" aria-describedby="email-error">
+            <span id="email-error" class="error-message" aria-live="polite"></span>
+            
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" required aria-required="true" aria-describedby="message-error"></textarea>
+            <span id="message-error" class="error-message" aria-live="polite"></span>
+            
+            <button type="submit">Send</button>
+            <div id="form-success" class="success-message" role="status" aria-live="polite" hidden>Thank you — your message has been sent.</div>
+         </form>
+     </section>
+
+    <footer role="contentinfo">
+        <p>&copy; 2025 Camilo Ramirez. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
